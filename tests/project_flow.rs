@@ -351,6 +351,22 @@ async fn project_end_to_end() {
     assert!(updated["data"].get("created_at").is_none()); // ikut contoh kontrak
     assert_ne!(updated["data"]["updated_at"], updated_at_before);
 
+    // detail terbaru tanpa cache basi (AC WI-BE-4)
+    let res = client
+        .get(format!("{base}/api/v1/projects/{project_id}"))
+        .header("Authorization", AUTH)
+        .send()
+        .await
+        .unwrap();
+    assert_eq!(res.status(), 200);
+    let detail_after: Value = res.json().await.unwrap();
+    assert_eq!(detail_after["data"]["name"], "Website Revamp v2");
+    assert_eq!(detail_after["data"]["status"], "archived");
+    assert_eq!(
+        detail_after["data"]["updated_at"],
+        updated["data"]["updated_at"]
+    );
+
     // nama kosong → 400 fields.name required
     let res = client
         .put(format!("{base}/api/v1/projects/{project_id}"))

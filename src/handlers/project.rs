@@ -40,7 +40,7 @@ pub async fn create(
 /// Query mentah `GET /api/v1/projects` — dinilai manual agar galat per-field
 /// memakai envelope `validation_failed` yang sama.
 #[derive(Debug, Deserialize)]
-struct ListQuery {
+pub struct ListQuery {
     page: Option<String>,
     page_size: Option<String>,
     q: Option<String>,

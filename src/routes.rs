@@ -1,8 +1,7 @@
 //! Deklarasi seluruh route di satu tempat (API_Contract.md MN1 Sprint 1).
 
-use axum::routing::{get, put};
+use axum::routing::get;
 use axum::Router;
-use tower_http::trace::TraceLayer;
 
 use crate::handlers;
 use crate::middleware;
@@ -12,7 +11,10 @@ use crate::state::AppState;
 /// Bearer token, dan logging request (method, path, status, latency).
 pub fn build(state: AppState) -> Router {
     let api = Router::new()
-        .route("/projects", get(handlers::project::list).post(handlers::project::create))
+        .route(
+            "/projects",
+            get(handlers::project::list).post(handlers::project::create),
+        )
         .route(
             "/projects/{projectId}",
             get(handlers::project::detail)
@@ -31,6 +33,6 @@ pub fn build(state: AppState) -> Router {
     Router::new()
         .route("/health", get(handlers::health::health))
         .nest("/api/v1", api)
-        .layer(TraceLayer::new_for_http())
+        .layer(axum::middleware::from_fn(middleware::logging::log_request))
         .with_state(state)
 }

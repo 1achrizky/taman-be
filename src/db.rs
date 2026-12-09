@@ -41,7 +41,9 @@ pub async fn run_migrations(pool: &PgPool) -> Result<(), AppError> {
         let version = file
             .file_stem()
             .map(|stem| stem.to_string_lossy().into_owned())
-            .ok_or_else(|| AppError::Internal(format!("nama file migrasi tidak valid: {file:?}")))?;
+            .ok_or_else(|| {
+                AppError::Internal(format!("nama file migrasi tidak valid: {file:?}"))
+            })?;
 
         let applied: Option<String> =
             sqlx::query_scalar("SELECT version FROM schema_migrations WHERE version = $1")

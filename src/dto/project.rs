@@ -433,7 +433,10 @@ mod tests {
         body["status"] = json!("completed");
         body["name"] = json!("x".repeat(121));
         let fields = validation_fields(validate_project_input(&body));
-        assert_eq!(fields.get("status").map(String::as_str), Some("invalid_value"));
+        assert_eq!(
+            fields.get("status").map(String::as_str),
+            Some("invalid_value")
+        );
         assert_eq!(fields.get("name").map(String::as_str), Some("too_long"));
     }
 
@@ -443,10 +446,7 @@ mod tests {
         body["name"] = json!(42);
         body["description"] = json!("y".repeat(2001));
         let fields = validation_fields(validate_project_input(&body));
-        assert_eq!(
-            fields.get("name").map(String::as_str),
-            Some("invalid_type")
-        );
+        assert_eq!(fields.get("name").map(String::as_str), Some("invalid_type"));
         assert_eq!(
             fields.get("description").map(String::as_str),
             Some("too_long")

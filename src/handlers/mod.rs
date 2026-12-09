@@ -3,8 +3,8 @@
 pub mod health;
 pub mod project;
 
-use axum::body::{to_bytes, Request};
-use axum::extract::FromRequest;
+use axum::body::to_bytes;
+use axum::extract::{FromRequest, Request};
 use serde_json::Value;
 
 use crate::error::AppError;

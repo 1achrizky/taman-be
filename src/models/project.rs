@@ -7,17 +7,12 @@ use uuid::Uuid;
 
 /// Lifecycle status proyek — keputusan D2 (lihat README):
 /// `active` (default) atau `archived`; penghapusan memakai hard delete.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize)]
 #[serde(rename_all = "snake_case")]
 pub enum ProjectStatus {
+    #[default]
     Active,
     Archived,
-}
-
-impl Default for ProjectStatus {
-    fn default() -> Self {
-        Self::Active
-    }
 }
 
 impl ProjectStatus {
